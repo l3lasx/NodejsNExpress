@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <h2><%= storeInfo.name %></h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="active">เมนูพิซซ่า</a></li>
+                <li><a href="/about">เกี่ยวกับเรา</a></li>
+                <li><a href="/contact">ติดต่อเรา</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <header class="hero">
+        <div class="hero-content">
+            <h1>ยินดีต้อนรับสู่ <%= storeInfo.name %></h1>
+            <p><%= storeInfo.description %></p>
+        </div>
+    </header>
+    
+    <main>
+        <section class="menu-section">
+            <div class="container">
+                <h2>เมนูพิซซ่าของเรา</h2>
+                
+                <!-- Category Filter -->
+                <div class="category-filter">
+                    <% categories.forEach(function(category) { %>
+                        <button class="filter-btn <%= category.id === 'all' ? 'active' : '' %>" data-category="<%= category.id %>">
+                            <%= category.name %>
+                        </button>
+                    <% }); %>
+                </div>
+                
+                <!-- Pizza Grid -->
+                <div class="pizza-grid">
+                    <% pizzas.forEach(function(pizza) { %>
+                        <div class="pizza-card" data-category="<%= pizza.category %>">
+                            <div class="pizza-image">
+                                <div class="pizza-icon">
+                                    <% if (pizza.category === 'classic') { %>
+                                        🍕
+                                    <% } else if (pizza.category === 'premium') { %>
+                                        🍖
+                                    <% } else if (pizza.category === 'vegetarian') { %>
+                                        🥬
+                                    <% } else { %>
+                                        🍕
+                                    <% } %>
+                                </div>
+                            </div>
+                            <div class="pizza-info">
+                                <h3><%= pizza.name %></h3>
+                                <p class="pizza-description"><%= pizza.description %></p>
+                                <div class="pizza-price">
+                                    <span class="price">฿<%= pizza.price %></span>
+                                    <button class="order-btn" data-pizza-id="<%= pizza.id %>">
+                                        สั่งเลย
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><%= storeInfo.name %></h3>
+                <p><%= storeInfo.description %></p>
+            </div>
+            <div class="footer-section">
+                <h4>ติดต่อเรา</h4>
+                <p>📍 <%= storeInfo.address %></p>
+                <p>📞 <%= storeInfo.phone %></p>
+                <p>✉️ <%= storeInfo.email %></p>
+            </div>
+            <div class="footer-section">
+                <h4>เวลาทำการ</h4>
+                <p>จันทร์-ศุกร์: <%= storeInfo.hours.weekdays %></p>
+                <p>เสาร์-อาทิตย์: <%= storeInfo.hours.weekends %></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 <%= storeInfo.name %>. สงวนลิขสิทธิ์.</p>
+        </div>
+    </footer>
+    
+    <script src="/js/main.js"></script>
+</body>
+</html>

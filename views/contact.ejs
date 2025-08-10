@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <h2><%= storeInfo.name %></h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">เมนูพิซซ่า</a></li>
+                <li><a href="/about">เกี่ยวกับเรา</a></li>
+                <li><a href="/contact" class="active">ติดต่อเรา</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main>
+        <div class="container">
+            <section class="contact-hero">
+                <h1>ติดต่อเรา</h1>
+                <p class="lead">เรายินดีที่จะรับฟังความคิดเห็นและข้อเสนอแนะจากคุณ</p>
+            </section>
+
+            <section class="contact-content">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h2>ข้อมูลการติดต่อ</h2>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-details">
+                                <h3>ที่อยู่</h3>
+                                <p><%= storeInfo.address %></p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div class="contact-details">
+                                <h3>โทรศัพท์</h3>
+                                <p><%= storeInfo.phone %></p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">✉️</div>
+                            <div class="contact-details">
+                                <h3>อีเมล</h3>
+                                <p><%= storeInfo.email %></p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">🕒</div>
+                            <div class="contact-details">
+                                <h3>เวลาทำการ</h3>
+                                <p>จันทร์-ศุกร์: <%= storeInfo.hours.weekdays %></p>
+                                <p>เสาร์-อาทิตย์: <%= storeInfo.hours.weekends %></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h2>ส่งข้อความถึงเรา</h2>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">ชื่อ-นามสกุล *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">อีเมล *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">เบอร์โทรศัพท์</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject">หัวข้อ *</label>
+                                <select id="subject" name="subject" required>
+                                    <option value="">เลือกหัวข้อ</option>
+                                    <option value="order">สั่งอาหาร</option>
+                                    <option value="complaint">ร้องเรียน</option>
+                                    <option value="suggestion">ข้อเสนอแนะ</option>
+                                    <option value="other">อื่นๆ</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">ข้อความ *</label>
+                                <textarea id="message" name="message" rows="5" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">ส่งข้อความ</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section class="map-section">
+                <h2>แผนที่</h2>
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <p>🗺️ แผนที่ตำแหน่งร้าน Pizza Paradise</p>
+                        <p>123 ถนนสุขุมวิท แขวงคลองเตย เขตคลองเตย กรุงเทพฯ 10110</p>
+                        <p><em>* สามารถเพิ่ม Google Maps หรือแผนที่อื่นๆ ได้ในอนาคต</em></p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="delivery-info">
+                <h2>ข้อมูลการจัดส่ง</h2>
+                <div class="delivery-grid">
+                    <div class="delivery-card">
+                        <div class="delivery-icon">🚚</div>
+                        <h3>จัดส่งฟรี</h3>
+                        <p>สั่งขั้นต่ำ 500 บาท</p>
+                        <p>รัศมี 5 กิโลเมตร</p>
+                    </div>
+                    
+                    <div class="delivery-card">
+                        <div class="delivery-icon">⏰</div>
+                        <h3>เวลาจัดส่ง</h3>
+                        <p>30-45 นาที</p>
+                        <p>ในเขตใกล้เคียง</p>
+                    </div>
+                    
+                    <div class="delivery-card">
+                        <div class="delivery-icon">💳</div>
+                        <h3>การชำระเงิน</h3>
+                        <p>เงินสด, โอนธนาคาร</p>
+                        <p>บัตรเครดิต, QR Code</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><%= storeInfo.name %></h3>
+                <p><%= storeInfo.description %></p>
+            </div>
+            <div class="footer-section">
+                <h4>ติดต่อเรา</h4>
+                <p>📍 <%= storeInfo.address %></p>
+                <p>📞 <%= storeInfo.phone %></p>
+                <p>✉️ <%= storeInfo.email %></p>
+            </div>
+            <div class="footer-section">
+                <h4>เวลาทำการ</h4>
+                <p>จันทร์-ศุกร์: <%= storeInfo.hours.weekdays %></p>
+                <p>เสาร์-อาทิตย์: <%= storeInfo.hours.weekends %></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 <%= storeInfo.name %>. สงวนลิขสิทธิ์.</p>
+        </div>
+    </footer>
+    
+    <script src="/js/main.js"></script>
+</body>
+</html>

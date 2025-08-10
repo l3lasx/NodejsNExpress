@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <h2><%= storeInfo.name %></h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">เมนูพิซซ่า</a></li>
+                <li><a href="/about" class="active">เกี่ยวกับเรา</a></li>
+                <li><a href="/contact">ติดต่อเรา</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main>
+        <div class="container">
+            <section class="about-hero">
+                <h1>เกี่ยวกับ <%= storeInfo.name %></h1>
+                <p class="lead"><%= storeInfo.description %></p>
+            </section>
+
+            <section class="about-content">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h2>เรื่องราวของเรา</h2>
+                        <p>Pizza Paradise เริ่มต้นขึ้นในปี 2010 ด้วยความฝันที่จะนำเสนอพิซซ่าแท้จากอิตาลีมาสู่คนไทย เราใช้เฉพาะส่วนผสมคุณภาพสูง นำเข้าตรงจากอิตาลี และใช้เทคนิคการทำแป้งแบบดั้งเดิมที่ถ่ายทอดมาจากเชฟชาวอิตาเลียน</p>
+                        
+                        <p>ด้วยเตาอบไฟฟ้าที่ความร้อนสูงและการคัดสรรวัตถุดิบอย่างพิถีพิถัน เราสร้างสรรค์พิซซ่าที่มีรสชาติเป็นเอกลักษณ์และคุณภาพระดับพรีเมียม</p>
+                    </div>
+                    
+                    <div class="about-image">
+                    <div class="about-icon">
+                        🏪
+                    </div>
+                </div>
+                </div>
+            </section>
+
+            <section class="features">
+                <h2>จุดเด่นของเรา</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🍕</div>
+                        <h3>สูตรลับจากอิตาลี</h3>
+                        <p>ใช้สูตรแป้งพิซซ่าแบบดั้งเดิมที่ถ่ายทอดมาจากเชฟชาวอิตาเลียน</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🧀</div>
+                        <h3>ชีสคุณภาพสูง</h3>
+                        <p>ใช้ชีสมอซซาเรลล่าแท้นำเข้าจากอิตาลี รสชาติเข้มข้นและหอมหวาน</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🔥</div>
+                        <h3>เตาอบความร้อนสูง</h3>
+                        <p>ใช้เตาอบพิเศษที่ความร้อนสูง ทำให้แป้งกรอบนอกนุ่มใน</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🌿</div>
+                        <h3>วัตถุดิบสด</h3>
+                        <p>คัดสรรวัตถุดิบสดใหม่ทุกวัน เพื่อรสชาติที่ดีที่สุด</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="team">
+                <h2>ทีมงานของเรา</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-image">
+                            <div class="member-icon">
+                                👨‍🍳
+                            </div>
+                        </div>
+                        <h3>Marco Rossi</h3>
+                        <p>เชฟหัวหน้า</p>
+                        <p>เชฟชาวอิตาเลียนที่มีประสบการณ์กว่า 15 ปี</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-image">
+                            <div class="member-icon">
+                                👨‍🍳
+                            </div>
+                        </div>
+                        <h3>สมชาย ใจดี</h3>
+                        <p>เชฟผู้ช่วย</p>
+                        <p>เชฟไทยที่ผ่านการฝึกอบรมจากอิตาลี</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><%= storeInfo.name %></h3>
+                <p><%= storeInfo.description %></p>
+            </div>
+            <div class="footer-section">
+                <h4>ติดต่อเรา</h4>
+                <p>📍 <%= storeInfo.address %></p>
+                <p>📞 <%= storeInfo.phone %></p>
+                <p>✉️ <%= storeInfo.email %></p>
+            </div>
+            <div class="footer-section">
+                <h4>เวลาทำการ</h4>
+                <p>จันทร์-ศุกร์: <%= storeInfo.hours.weekdays %></p>
+                <p>เสาร์-อาทิตย์: <%= storeInfo.hours.weekends %></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 <%= storeInfo.name %>. สงวนลิขสิทธิ์.</p>
+        </div>
+    </footer>
+    
+    <script src="/js/main.js"></script>
+</body>
+</html>
